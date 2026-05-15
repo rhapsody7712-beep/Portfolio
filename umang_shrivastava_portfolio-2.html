@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umang Shrivastava — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff; --bg-secondary: #f5f4f0; --bg-tertiary: #eeede9;
+    --text-primary: #1a1a18; --text-secondary: #5f5e5a; --text-tertiary: #888780;
+    --border: rgba(0,0,0,0.10); --border-strong: rgba(0,0,0,0.18);
+    --radius: 12px; --radius-sm: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a; --bg-secondary: #252523; --bg-tertiary: #2e2e2b;
+      --text-primary: #f0efe9; --text-secondary: #a8a7a0; --text-tertiary: #6b6a65;
+      --border: rgba(255,255,255,0.09); --border-strong: rgba(255,255,255,0.16);
+    }
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg-tertiary); color: var(--text-primary); font-size: 15px; line-height: 1.65; padding: 2rem 1rem; }
+  .page { max-width: 780px; margin: 0 auto; background: var(--bg); border-radius: 20px; border: 0.5px solid var(--border); padding: 3rem; }
+  .hero { padding-bottom: 2rem; border-bottom: 0.5px solid var(--border); margin-bottom: 2.5rem; }
+  .hero-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 1rem; }
+  .hero-name { font-family: 'DM Serif Display', serif; font-size: 44px; font-weight: 400; line-height: 1.1; margin-bottom: 0.5rem; }
+  .hero-title { font-size: 14px; color: var(--text-secondary); font-weight: 300; margin-bottom: 0.3rem; }
+  .hero-sub { font-size: 13px; color: var(--text-tertiary); font-weight: 300; font-style: italic; margin-bottom: 1.5rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { font-size: 12px; padding: 4px 12px; border-radius: 100px; border: 0.5px solid var(--border-strong); color: var(--text-secondary); background: var(--bg-secondary); }
+  .section-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 1.5rem; }
+  .cases { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 3rem; }
+  .card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem; transition: border-color 0.2s; }
+  .card:hover { border-color: var(--border-strong); }
+  .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
+  .card-title { font-family: 'DM Serif Display', serif; font-size: 21px; font-weight: 400; line-height: 1.2; }
+  .tag { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+  .tag-blue   { background: #E6F1FB; color: #0C447C; }
+  .tag-teal   { background: #E1F5EE; color: #085041; }
+  .tag-purple { background: #EEEDFE; color: #3C3489; }
+  .tag-amber  { background: #FAEEDA; color: #633806; }
+  .tag-coral  { background: #FAECE7; color: #712B13; }
+  .tag-green  { background: #EAF3DE; color: #27500A; }
+  .role { display: inline-block; font-size: 12px; color: var(--text-tertiary); background: var(--bg-secondary); border-radius: 100px; padding: 3px 10px; margin-bottom: 0.9rem; }
+  .card-body { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+  .metric { background: var(--bg-secondary); border-radius: var(--radius-sm); padding: 0.7rem 0.9rem; }
+  .metric-value { font-size: 18px; font-weight: 500; line-height: 1; margin-bottom: 4px; }
+  .metric-label { font-size: 11px; color: var(--text-tertiary); line-height: 1.3; }
+  .divider { height: 0.5px; background: var(--border); margin: 2.5rem 0; }
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+  .skill-col h4 { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 0.75rem; font-weight: 500; }
+  .skill-col ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .skill-col li { font-size: 13px; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 7px; }
+  .skill-col li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--text-tertiary); flex-shrink: 0; margin-top: 7px; }
+  .certs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 3rem; }
+  .cert { font-size: 12px; padding: 5px 13px; border-radius: var(--radius-sm); border: 0.5px solid var(--border-strong); color: var(--text-secondary); background: var(--bg-secondary); }
+  .footer { border-top: 0.5px solid var(--border); padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-name { font-family: 'DM Serif Display', serif; font-size: 18px; }
+  .footer-links { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; }
+  .footer-links a:hover { color: var(--text-primary); }
+  .footer-loc { font-size: 13px; color: var(--text-tertiary); }
+  @media (max-width: 600px) {
+    .page { padding: 2rem 1.25rem; }
+    .hero-name { font-size: 32px; }
+    .card-header { flex-direction: column; }
+    .skills { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-label">Enterprise Architecture &amp; Technical Program Management</div>
+    <div class="hero-name">Umang Shrivastava</div>
+    <div class="hero-title">Principal Enterprise Architect &nbsp;&middot;&nbsp; Group TPM &nbsp;&middot;&nbsp; T-Mobile USA</div>
+    <div class="hero-sub">Own Strategy-To-Delivery Lifecycles Through Launch and Ongoing Operations</div>
+    <div class="pills">
+      <span class="pill">Privacy Engineering</span>
+      <span class="pill">BSS/OSS Modernization</span>
+      <span class="pill">Identity Resolution</span>
+      <span class="pill">IoT Platforms</span>
+      <span class="pill">AI &amp; Automation Strategy</span>
+      <span class="pill">Cloud Platform Delivery</span>
+      <span class="pill">Data Governance</span>
+      <span class="pill">Telecom &amp; MVNO Infrastructure</span>
+    </div>
+  </div>
+
+  <div class="section-label">Flagship Programs</div>
+  <div class="cases">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">PrES &mdash; Privacy Experience Services Platform</div>
+        <span class="tag tag-blue">Privacy Platform</span>
+      </div>
+      <div class="role">Group TPM &amp; Principal Enterprise Architect &nbsp;&middot;&nbsp; T-Mobile USA &nbsp;&middot;&nbsp; 2022&ndash;Present</div>
+      <div class="card-body">
+        Co-founded and architected the Privacy Experience Services platform from a blank-sheet assessment of siloed compliance workflows. Directed a 12-engineer team, governing a $40M+ multi-team portfolio across 35+ cross-functional engineering, product, legal, and security teams supporting T-Mobile's 120M+ customer data estate. Established centralized, API-first privacy infrastructure for CCPA, CPRA, and GDPR obligations &mdash; replacing fragmented manual processes with a scalable, auditable platform.
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-value">30%</div><div class="metric-label">Faster time-to-market</div></div>
+        <div class="metric"><div class="metric-value">65%</div><div class="metric-label">Fewer production incidents</div></div>
+        <div class="metric"><div class="metric-value">15%</div><div class="metric-label">Lower TCO</div></div>
+        <div class="metric"><div class="metric-value">35+</div><div class="metric-label">Teams onboarded</div></div>
+        <div class="metric"><div class="metric-value">$40M+</div><div class="metric-label">Portfolio governed</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">DSR Identity Resolution &amp; AI-Powered Privacy Platform</div>
+        <span class="tag tag-purple">Identity &amp; AI</span>
+      </div>
+      <div class="role">Group TPM &amp; Principal Enterprise Architect &nbsp;&middot;&nbsp; T-Mobile USA &nbsp;&middot;&nbsp; 2022&ndash;Present</div>
+      <div class="card-body">
+        Designed and shipped an AI-powered operating model for the Data Subject Request platform, transforming end-to-end customer privacy journeys. Architected ML-based identity resolution across T-Mobile's 120M+ subscriber base by integrating IAM, billing, profile, and third-party data using ML-based fuzzy scoring. Delivered intelligent routing, AI-driven validation, and automated fulfillment workflows &mdash; cutting operational costs 60% and eliminating significant manual overhead.
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-value">+96%</div><div class="metric-label">DSR search rate (YoY)</div></div>
+        <div class="metric"><div class="metric-value">60%</div><div class="metric-label">Operational cost reduction</div></div>
+        <div class="metric"><div class="metric-value">5X</div><div class="metric-label">Customer engagement lift</div></div>
+        <div class="metric"><div class="metric-value">120M+</div><div class="metric-label">Subscriber base covered</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Privacy Dashboard &amp; Project Genius Portfolio</div>
+        <span class="tag tag-teal">Product &amp; Platform</span>
+      </div>
+      <div class="role">Lead Architect &amp; TPM &nbsp;&middot;&nbsp; T-Mobile USA &nbsp;&middot;&nbsp; 2022&ndash;Present</div>
+      <div class="card-body">
+        Launched a $15M+ customer-facing privacy dashboard as Lead Architect and TPM, enabling transparent consent management and self-service data controls for millions of T-Mobile customers &mdash; increasing consent opt-in 18% and driving incremental ad revenue. Led the broader $40M+ Project Genius portfolio, managing 6 Senior Architects and boosting cross-team delivery productivity 25% through structured OKR governance and executive reporting.
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-value">$15M+</div><div class="metric-label">Privacy dashboard</div></div>
+        <div class="metric"><div class="metric-value">18%</div><div class="metric-label">Consent opt-in increase</div></div>
+        <div class="metric"><div class="metric-value">25%</div><div class="metric-label">Delivery productivity gain</div></div>
+        <div class="metric"><div class="metric-value">$40M+</div><div class="metric-label">Portfolio managed</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">SyncUp Pets &mdash; IoT Product Platform</div>
+        <span class="tag tag-green">IoT &amp; Product</span>
+      </div>
+      <div class="role">Lead TPM &amp; Architect &nbsp;&middot;&nbsp; T-Mobile USA &nbsp;&middot;&nbsp; 2017&ndash;2022</div>
+      <div class="card-body">
+        Delivered the $20M+ SyncUp Pets IoT product line as Lead TPM and Architect, owning product strategy, system architecture, and go-to-market delivery with 30+ cross-functional stakeholders. Designed the full IoT platform on NB-IoT, MQTT, and LwM2M &mdash; covering device provisioning, telemetry ingestion, command/control, and real-time alerting. Simultaneously led $25M+ CCPA compliance architecture and ECPC platform rollout as single-threaded TPM across 35+ business and IT units, converting fragmented compliance operations into a centralized, automated, auditable platform.
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-value">$20M+</div><div class="metric-label">IoT product line</div></div>
+        <div class="metric"><div class="metric-value">$25M+</div><div class="metric-label">CCPA/ECPC program</div></div>
+        <div class="metric"><div class="metric-value">NB-IoT</div><div class="metric-label">MQTT &middot; LwM2M stack</div></div>
+        <div class="metric"><div class="metric-value">35+</div><div class="metric-label">Business &amp; IT units</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">US Cellular &mdash; Billing Transformation &amp; Defect Management</div>
+        <span class="tag tag-coral">Delivery &amp; Presales</span>
+      </div>
+      <div class="role">Senior Solution Architect &amp; Development Manager &nbsp;&middot;&nbsp; Ericsson USA &nbsp;&middot;&nbsp; 2014&ndash;2017</div>
+      <div class="card-body">
+        Secured a $10M+ US Cellular engagement through architecture leadership by designing the Switch2Bill integration to consolidate network switches, mediation, and billing platforms &mdash; reducing billing delays 66% and eliminating revenue leakage. Designed and institutionalized a structured L1/L2/L3 defect triage framework to replace ad hoc escalation paths: L1 for frontline classification, L2 for domain-level investigation, L3 for deep engineering root cause and permanent fixes. Established SLA thresholds and ownership accountability at each tier, driving a 70% improvement in defect resolution time (avg MTTR from 4 days to 1.5 days) and lifting overall team efficiency 40% across a cross-functional team of 15+.
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-value">$10M+</div><div class="metric-label">Engagement won</div></div>
+        <div class="metric"><div class="metric-value">66%</div><div class="metric-label">Billing delay reduction</div></div>
+        <div class="metric"><div class="metric-value">4d &rarr; 1.5d</div><div class="metric-label">MTTR (defect resolution)</div></div>
+        <div class="metric"><div class="metric-value">70%</div><div class="metric-label">Resolution improvement</div></div>
+        <div class="metric"><div class="metric-value">40%</div><div class="metric-label">Team efficiency lift</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Global Carrier BSS Delivery &mdash; Europe &amp; Asia Pacific</div>
+        <span class="tag tag-amber">BSS Architecture</span>
+      </div>
+      <div class="role">Solution Architect &nbsp;&middot;&nbsp; Ericsson Luxembourg &nbsp;&middot;&nbsp; Accenture &nbsp;&middot;&nbsp; Amdocs &nbsp;&middot;&nbsp; Earlier Career</div>
+      <div class="card-body">
+        Led end-to-end solution architecture on the Amdocs BSS billing platform for P&amp;T/LuxGSM and European carrier clients at Ericsson Luxembourg, covering order management, customer profile, billing, and service-provisioning workflows. At Accenture, directed architecture and delivery for TELUS Billing Transformation on Amdocs Enabler 6.0. At Amdocs, served as SME for Billing and Accounts Receivable, writing production code in C, Java, and Oracle PL/SQL across global carrier clients spanning North America, Europe, and Asia.
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-value">Multi-region</div><div class="metric-label">NA &middot; EU &middot; APAC</div></div>
+        <div class="metric"><div class="metric-value">Amdocs BSS</div><div class="metric-label">Enabler 6.0 platform</div></div>
+        <div class="metric"><div class="metric-value">TELUS &middot; LuxGSM</div><div class="metric-label">Elisa &middot; Excelcom</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label">Core Domains</div>
+  <div class="skills">
+    <div class="skill-col">
+      <h4>Architecture</h4>
+      <ul>
+        <li>Enterprise Architecture (TOGAF)</li>
+        <li>BSS/OSS Platform Design</li>
+        <li>API-First &amp; Microservices</li>
+        <li>IoT Infrastructure</li>
+        <li>Event-Driven Systems</li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <h4>Privacy &amp; Data</h4>
+      <ul>
+        <li>CCPA / CPRA / GDPR / COPPA</li>
+        <li>ML-Based Identity Resolution</li>
+        <li>Consent &amp; DSR Management</li>
+        <li>Data Governance</li>
+        <li>Privacy-by-Design</li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <h4>Program Leadership</h4>
+      <ul>
+        <li>SAFe Agile / PI Planning</li>
+        <li>Portfolio &amp; OKR Governance</li>
+        <li>Executive Alignment</li>
+        <li>Cross-functional Delivery</li>
+        <li>AI &amp; Automation Strategy</li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <h4>Cloud &amp; Tools</h4>
+      <ul>
+        <li>AWS &middot; Azure &middot; GCP</li>
+        <li>Snowflake &middot; Databricks &middot; Kafka</li>
+        <li>Claude Code &middot; LLM Integration</li>
+        <li>Jira &middot; JiraAlign &middot; Planview</li>
+        <li>Sparx EA &middot; Lucidchart &middot; MIRO</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-label">Certifications</div>
+  <div class="certs">
+    <span class="cert">SAFe CSPO / PM &mdash; Scaled Agile</span>
+    <span class="cert">Certified Scrum Master &mdash; Scrum Alliance</span>
+    <span class="cert">Generative AI Professional &mdash; Oracle</span>
+    <span class="cert">AWS Certified Solutions Architect &mdash; Associate (SAA-C02)</span>
+    <span class="cert">B.Tech Information Technology &mdash; IIIT Allahabad</span>
+  </div>
+
+  <div class="footer">
+    <div class="footer-name">Umang Shrivastava</div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/umangshrivastav/" target="_blank">LinkedIn &nearr;</a>
+      <a href="mailto:umang.srivastava@gmail.com">umang.srivastava@gmail.com</a>
+      <span class="footer-loc">Greater Seattle Area, WA</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
